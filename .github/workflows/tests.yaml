@@ -1,0 +1,26 @@
+name: Run Python Tests
+
+# Déclenche uniquement lors des PR vers main
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    name: pytest
+
+    steps:
+      # 1️⃣ Récupérer le code
+      - uses: actions/checkout@v4
+
+      # 2️⃣ Installer Python (version STABLE)
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      # 3️⃣ Installer uv
+      - uses: astral-sh/setup-uv@v7
+
+      # 5️⃣ Lancer pytest
+      - run: uv run pytest
